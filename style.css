@@ -1,0 +1,48 @@
+:root{
+  --bg:#0f172a; --card:#111827; --muted:#9ca3af; --text:#e5e7eb;
+  --accent:#22c55e; --danger:#ef4444; --border:#1f2937;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+.container{max-width:950px;margin:auto;padding:16px}
+h1{margin:18px 0 6px}
+.subtitle{color:var(--muted);margin:0 0 16px}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.card h2{margin-top:0}
+
+label{display:block;margin:8px 0}
+input[type="text"], input[type="date"], select, textarea{
+  width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0b1220;color:var(--text)
+}
+.row{display:grid;gap:10px;grid-template-columns:2fr repeat(3,1fr)}
+.actions{display:flex;gap:8px;margin-top:8px}
+
+button{
+  border:1px solid var(--border);background:#0b1220;color:var(--text);
+  padding:10px 14px;border-radius:12px;cursor:pointer
+}
+button:hover{filter:brightness(1.15)}
+button.secondary{background:#0b0f19}
+button.danger{background:transparent;border-color:var(--danger);color:var(--danger)}
+
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+
+.task-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.task{display:flex;justify-content:space-between;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:12px;background:#0b1220}
+.task .main{display:flex;gap:12px;align-items:flex-start}
+.task .title{margin:0}
+.task .desc{margin:4px 0 0;color:var(--muted)}
+.badges{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.badge.priority-high{border-color:#f59e0b;color:#f59e0b}
+.badge.priority-medium{border-color:#22c55e;color:#22c55e}
+.badge.priority-low{border-color:#60a5fa;color:#60a5fa}
+.badge.overdue{border-color:#ef4444;color:#ef4444}
+
+.footer{color:var(--muted);text-align:center;margin:20px 0}
+
+@media (max-width:720px){
+  .row{grid-template-columns:1fr}
+}

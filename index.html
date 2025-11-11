@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="container">
+        <h1>Task Manager</h1>
+        <p class="subtitle">Organize, track, and complete your tasks with ease.</p>
+    </header>
+</body>
+
+  <main class="container">
+    <section class="card">
+      <h2>Add / Edit Task</h2>
+      <form id="task-form">
+        <input type="hidden" id="task-id" />
+        <div class="row">
+          <label>Title
+            <input id="title" type="text" placeholder="e.g. Build UI" required />
+          </label>
+          <label>Due date
+            <input id="dueDate" type="date" />
+          </label>
+          <label>Priority
+            <select id="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="status">
+              <option value="todo" selected>To-Do</option>
+              <option value="doing">Doing</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+        </div>
+        <label>Description
+          <textarea id="description" rows="3" placeholder="Optional notes…"></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit" id="save-btn">Save Task</button>
+          <button type="button" id="reset-btn" class="secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+    
+    <section class="card">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search title/description…" />
+        <select id="filter-status">
+          <option value="all" selected>All</option>
+          <option value="todo">To-Do</option>
+          <option value="doing">Doing</option>
+          <option value="done">Done</option>
+        </select>
+        <select id="sort-by">
+          <option value="createdAt">Newest</option>
+          <option value="dueDate">Due Date</option>
+          <option value="priority">Priority</option>
+          <option value="title">Title</option>
+        </select>
+        <button id="clear-done" class="danger">Clear Done</button>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+      <template id="task-item-template">
+        <li class="task">
+          <div class="main">
+            <input type="checkbox" class="toggle" />
+            <div class="meta">
+              <h3 class="title"></h3>
+              <p class="desc"></p>
+              <div class="badges"></div>
+            </div>
+          </div>
+          <div class="row actions-row">
+            <button class="edit">Edit</button>
+            <button class="delete danger">Delete</button>
+          </div>
+        </li>
+      </template>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>Made with HTML, CSS, and JavaScript. Data persists in your browser.</small>
+  </footer>
+
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
